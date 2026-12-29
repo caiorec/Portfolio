@@ -8,7 +8,8 @@
     cat       eventos | publicidade | clipes | programas | institucional
     date      data de publicação (a lista é ordenada pela mais recente)
     client    agência, selo ou produtora ("" esconde)
-    featured  posição nos destaques da home, de 1 a 6 (0 = fora dos destaques)
+    featured  posição nos destaques da home, de 1 a 7 (0 = fora dos destaques);
+              com 7 destaques, o número 1 ocupa a largura toda: use um vídeo horizontal
     role      sua função no projeto em português e inglês (null esconde)
     video     type "youtube"   -> src = ID do vídeo
               type "instagram" -> src = link do reel; embed: false quando o Instagram
@@ -76,9 +77,9 @@ window.SITE = {
       role: { pt: "Operação de câmera e assistência técnica", en: "Camera operator and technical assistant" },
       video: { type: "youtube", src: "xIxyB_6Ql8Q" } },
     { id: "california-content-house", brand: "Agência California", title: { pt: "California Content House", en: "California Content House" },
-      cat: "institucional", date: "2026-12-03", client: "", featured: 0,
+      cat: "institucional", date: "2026-12-03", client: "", featured: 1,
       role: { pt: "Edição", en: "Editing" },
-      video: { type: "youtube", src: "FReumgGSkLs" } },
+      video: { type: "youtube", src: "FReumgGSkLs" }, focus: "50% 30%" },
     { id: "de-frente-pro-capitao-igor-kannario", brand: "De Frente pro Capitão", title: { pt: "Igor Kannário, temporada 2, episódio 1", en: "Igor Kannário, season 2, episode 1" },
       cat: "programas", date: "2026-11-26", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
@@ -132,7 +133,7 @@ window.SITE = {
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/Dbi9EUAxUCF/" }, thumb: "assets/thumbs/nusom.jpg", focus: "50% 62%" },
     { id: "nosso-canto-liniker", brand: "Sebrae", title: { pt: "Nosso Canto: Liniker, Maria, Maria", en: "Nosso Canto: Liniker, Maria, Maria" },
-      cat: "publicidade", date: "2026-07-31", client: "", featured: 2,
+      cat: "publicidade", date: "2026-07-31", client: "", featured: 3,
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "youtube", src: "bse0ehwzv2A" } },
     { id: "nosso-canto-os-garotin", brand: "Sebrae", title: { pt: "Nosso Canto: Os Garotin, É Preciso Saber Viver", en: "Nosso Canto: Os Garotin, É Preciso Saber Viver" },
@@ -166,7 +167,7 @@ window.SITE = {
       role: { pt: "Operação de câmera e edição", en: "Camera operator and editing" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/DYF6VZYxdfK/" }, thumb: "assets/thumbs/hitlab-rediscobrindo-thriller.jpg", focus: "50% 38%" },
     { id: "ifood-move-salvador", brand: "iFood", title: { pt: "iFood Move+ Salvador", en: "iFood Move+ Salvador" },
-      cat: "eventos", date: "2026-05-01", client: "", featured: 4,
+      cat: "eventos", date: "2026-05-01", client: "", featured: 5,
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/DXzNhUjNcCS/" }, thumb: "assets/thumbs/ifood-move-salvador.jpg", focus: "50% 48%" },
     { id: "california-creators", brand: "California Creators", title: { pt: "O que é a California Creators", en: "What is California Creators" },
@@ -182,7 +183,7 @@ window.SITE = {
       role: { pt: "Montagem", en: "Editing" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/DVOf0bTAIBn/" }, thumb: "assets/thumbs/think-big-bauhaus.jpg", focus: "50% 55%" },
     { id: "guarana-mosaico", brand: "Guaraná Antarctica", title: { pt: "Mosaico gigante no Carnaval de Salvador", en: "Giant mosaic at Salvador Carnival" },
-      cat: "eventos", date: "2026-02-24", client: "Agência California", featured: 5,
+      cat: "eventos", date: "2026-02-24", client: "Agência California", featured: 6,
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/DVJhDcnjdvf/" }, thumb: "assets/thumbs/guarana-mosaico.jpg", focus: "50% 58%" },
     { id: "think-big-airbnb", brand: "Meio & Mensagem", title: { pt: "Think Big: Airbnb", en: "Think Big: Airbnb" },
@@ -202,7 +203,7 @@ window.SITE = {
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/DUxqgO3jsg8/" }, thumb: "assets/thumbs/beats-qg-anitta.jpg", focus: "50% 72%" },
     { id: "brahma-ancelotti", brand: "Brahma", title: { pt: "Ancelotti no Camarote Brahma Salvador", en: "Ancelotti at Camarote Brahma Salvador" },
-      cat: "eventos", date: "2026-02-14", client: "", featured: 1,
+      cat: "eventos", date: "2026-02-14", client: "", featured: 2,
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/DUvycz5kdnS/" }, thumb: "assets/thumbs/brahma-ancelotti.jpg", focus: "50% 32%" },
     { id: "brahma-trio-bell-marques", brand: "Brahma", title: { pt: "No trio de Bell Marques", en: "On Bell Marques’ float" },
@@ -210,7 +211,7 @@ window.SITE = {
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/DUt562VDdSY/" }, thumb: "assets/thumbs/brahma-trio-bell-marques.jpg", focus: "50% 40%" },
     { id: "beats-torre-pedro-sampaio", brand: "Beats", title: { pt: "Torre Beats com Pedro Sampaio", en: "Torre Beats with Pedro Sampaio" },
-      cat: "eventos", date: "2026-02-12", client: "Agência California", featured: 6,
+      cat: "eventos", date: "2026-02-12", client: "Agência California", featured: 7,
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/DUrVdVmjTfE/" }, thumb: "assets/thumbs/beats-torre-pedro-sampaio.jpg", focus: "50% 42%" },
     { id: "brahma-leo-santana", brand: "Brahma", title: { pt: "Léo Santana anuncia Ancelotti no Carnaval", en: "Léo Santana announces Ancelotti at Carnival" },
@@ -226,7 +227,7 @@ window.SITE = {
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "instagram", src: "https://www.instagram.com/reel/DUEs9urASEl/", embed: false }, thumb: "assets/thumbs/brahma-noite-da-aclamacao.jpg", focus: "50% 38%" },
     { id: "pretachavee-flashback", brand: "PretaChavee", title: { pt: "Flashback", en: "Flashback" },
-      cat: "clipes", date: "2025-08-19", client: "Hitlab", featured: 3,
+      cat: "clipes", date: "2025-08-19", client: "Hitlab", featured: 4,
       role: { pt: "Roteiro e direção com Thiago Chuck. Direção de arte, montagem, edição, color grading e motion", en: "Written and directed with Thiago Chuck. Art direction, editing, color grading and motion" },
       video: { type: "youtube", src: "PnW8MkzNOZQ" } },
     { id: "rb-cria-mc-gw-brota-no-setor", brand: "RB Cria & MC GW", title: { pt: "Brota no Setor", en: "Brota no Setor" },
