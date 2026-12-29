@@ -60,7 +60,7 @@ window.SITE = {
       video: { type: "youtube", src: "aWOZErl021Q" } },
     { id: "mc-lizzie-sou-eu", brand: "MC Lizzie", title: { pt: "Sou Eu", en: "Sou Eu" },
       cat: "clipes", date: "2026-12-11", client: "Hitlab", featured: 0,
-      role: { pt: "Direção, operação de câmera, edição e color grading", en: "Directing, camera operation, editing and color grading" },
+      role: { pt: "Direção, operação de câmera e color grading", en: "Directing, camera operation and color grading" },
       video: { type: "youtube", src: "dLXoegRDZ4k" } },
     { id: "shook-na-vozz-ghetto-melody", brand: "Shook Na Vozz", title: { pt: "Ghetto Melody, ao vivo", en: "Ghetto Melody, live" },
       cat: "clipes", date: "2026-11-12", client: "Hitlab", featured: 0,
