@@ -118,7 +118,7 @@
     renderReel();
     var feat = document.getElementById("featured");
     feat.innerHTML = "";
-    S.works.filter(function (w) { return w.featured; }).sort(function (x, y) { return x.featured - y.featured; }).slice(0, 7).forEach(function (w) {
+    S.works.filter(function (w) { return w.featured; }).sort(function (x, y) { return x.featured - y.featured; }).slice(0, 8).forEach(function (w) {
       feat.appendChild(el("a", { class: "card", href: wUrl(w) }, [
         el("div", { class: "thumb-wrap" }, [setCover(el("div", { class: "thumb" }), w)]),
         el("div", { class: "card-meta" }, [
