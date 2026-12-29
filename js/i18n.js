@@ -12,7 +12,7 @@ window.I18N = {
     "featured.all": "Ver todos",
     "brands.title": "Marcas com quem já trabalhei",
     "about.title": "Sobre",
-    "about.text": "Escreva aqui um parágrafo sobre você: sua trajetória no audiovisual, o que faz (direção, captação, edição, color, motion) e o que te move. Este texto é um exemplo.",
+    "about.text": "Sou Caio Soares, filmmaker. Dirijo, filmo, edito e finalizo clipes, coberturas de eventos, publicidade e vídeos institucionais. Já trabalhei em projetos para marcas como Brahma, Beats, Guaraná, Sebrae e iFood, e em clipes lançados pela Hitlab.",
     "contact.title": "Vamos conversar?",
     "contact.text": "Para orçamentos, parcerias ou só para dizer oi.",
     "work.title": "Trabalhos",
@@ -23,8 +23,11 @@ window.I18N = {
     "project.watch.instagram": "Assistir no Instagram",
     "project.empty": "Vídeo em breve.",
     "project.next": "Próximo projeto",
-    "footer.rights": "Todos os direitos reservados.",
-    "sample": "Exemplo — substitua em js/data.js"
+    "project.role": "Função",
+    "project.client": "Realização",
+    "project.cat": "Categoria",
+    "project.year": "Ano",
+    "footer.rights": "Todos os direitos reservados."
   },
   en: {
     "nav.work": "Work",
@@ -39,7 +42,7 @@ window.I18N = {
     "featured.all": "View all",
     "brands.title": "Brands I've worked with",
     "about.title": "About",
-    "about.text": "Write a paragraph about yourself here: your path in audiovisual, what you do (directing, shooting, editing, color, motion) and what drives you. This text is a sample.",
+    "about.text": "I'm Caio Soares, a filmmaker. I direct, shoot, edit and finish music videos, event coverage, advertising and corporate films. I have worked on projects for brands such as Brahma, Beats, Guaraná, Sebrae and iFood, and on music videos released by Hitlab.",
     "contact.title": "Let's talk?",
     "contact.text": "For quotes, partnerships or just to say hi.",
     "work.title": "Work",
@@ -50,7 +53,10 @@ window.I18N = {
     "project.watch.instagram": "Watch on Instagram",
     "project.empty": "Video coming soon.",
     "project.next": "Next project",
-    "footer.rights": "All rights reserved.",
-    "sample": "Sample — replace in js/data.js"
+    "project.role": "Role",
+    "project.client": "Produced by",
+    "project.cat": "Category",
+    "project.year": "Year",
+    "footer.rights": "All rights reserved."
   }
 };

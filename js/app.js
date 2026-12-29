@@ -4,7 +4,7 @@
   // ---------- idioma ----------
   function detectLang() {
     var q = new URLSearchParams(location.search).get("lang");
-    if (q === "pt" || q === "en") return q;
+    if (q === "pt" || q === "en") { try { localStorage.setItem("lang", q); } catch (e) {} return q; }
     try { var s = localStorage.getItem("lang"); if (s === "pt" || s === "en") return s; } catch (e) {}
     return (navigator.language || "pt").toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
   }
@@ -29,20 +29,26 @@
     return n;
   }
   function hue(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
-  function thumbStyle(w) {
-    var h = hue(w.id);
-    var grad = "linear-gradient(135deg,hsl(" + h + " 45% 22%),hsl(" + ((h + 50) % 360) + " 55% 12%))";
-    var img = w.thumb || (w.video && w.video.type === "youtube" && w.video.src ? "https://i.ytimg.com/vi/" + w.video.src + "/hqdefault.jpg" : "");
-    return "background-image:" + (img ? "url('" + img + "')," : "") + grad;
+  function isReel(w) { return !!w.video && w.video.type === "instagram"; }
+  // capa: a do trabalho ou, no YouTube, a do próprio vídeo
+  function cover(w, small) {
+    if (w.thumb) return w.thumb;
+    if (w.video && w.video.type === "youtube" && w.video.src) return "https://i.ytimg.com/vi/" + w.video.src + (small ? "/hqdefault.jpg" : "/maxresdefault.jpg");
+    return "";
+  }
+  function setCover(node, w, whole) {
+    var h = hue(w.id), img = cover(w);
+    node.style.backgroundImage = (img ? "url('" + img + "')," : "") + "linear-gradient(135deg,hsl(" + h + " 45% 22%),hsl(" + ((h + 50) % 360) + " 55% 12%))";
+    node.style.backgroundPosition = whole ? "center" : (w.focus || "center");
+    return node;
   }
   function catName(id) {
-    if (!id) return "";
     var c = S.categories.filter(function (x) { return x.id === id; })[0];
-    return c ? c[lang] : id;
+    return c ? c[lang] : "";
   }
+  function meta(w) { return [catName(w.cat), (w.date || "").slice(0, 4)].filter(Boolean).join(" · "); }
   function wTitle(w) { return w.title[lang]; }
   function wUrl(w) { return "project.html?id=" + encodeURIComponent(w.id); }
-  function sample(w) { return w.placeholder ? el("span", { class: "sample", text: t("sample") }) : null; }
 
   // ---------- peças comuns ----------
   function renderHeader() {
@@ -62,6 +68,9 @@
         menu.setAttribute("aria-expanded", String(open));
         menu.textContent = (open ? "× " + t("nav.close") : "+ " + t("nav.menu"));
       } });
+    nav.addEventListener("click", function (e) { // no celular, fecha o menu ao escolher uma seção da mesma página
+      if (e.target.tagName === "A" && document.body.classList.contains("nav-open")) menu.click();
+    });
     h.appendChild(el("a", { class: "logo", href: "index.html", text: S.name }));
     h.appendChild(nav);
     h.appendChild(langs);
@@ -73,8 +82,8 @@
     f.innerHTML = "";
     f.appendChild(el("span", { text: "© " + new Date().getFullYear() + " " + S.name + ". " + t("footer.rights") }));
     f.appendChild(el("span", { class: "social" }, [
-      el("a", { href: S.instagram, target: "_blank", rel: "noopener", text: "Instagram" }),
-      el("a", { href: S.youtube, target: "_blank", rel: "noopener", text: "YouTube" })
+      S.instagram ? el("a", { href: S.instagram, target: "_blank", rel: "noopener", text: "Instagram" }) : null,
+      S.youtube ? el("a", { href: S.youtube, target: "_blank", rel: "noopener", text: "YouTube" }) : null
     ]));
   }
 
@@ -87,15 +96,14 @@
   function renderHome() {
     var feat = document.getElementById("featured");
     feat.innerHTML = "";
-    S.works.filter(function (w) { return w.featured; }).slice(0, 6).forEach(function (w) {
+    S.works.filter(function (w) { return w.featured; }).sort(function (x, y) { return x.featured - y.featured; }).slice(0, 6).forEach(function (w) {
       feat.appendChild(el("a", { class: "card", href: wUrl(w) }, [
-        el("div", { class: "thumb", style: thumbStyle(w) }),
+        el("div", { class: "thumb-wrap" }, [setCover(el("div", { class: "thumb" }), w)]),
         el("div", { class: "card-meta" }, [
           el("strong", { text: w.brand }),
           el("span", { text: wTitle(w) }),
-          el("small", { text: [catName(w.cat), w.year].filter(Boolean).join(" · ") })
-        ]),
-        sample(w)
+          el("small", { text: meta(w) })
+        ])
       ]));
     });
     var b = document.getElementById("brands");
@@ -126,25 +134,30 @@
       var a = el("a", { href: wUrl(w) }, [
         el("span", { class: "brand", text: w.brand }),
         el("span", { class: "ttl", text: wTitle(w) }),
-        el("span", { class: "cat", text: [catName(w.cat), w.year].filter(Boolean).join(" · ") }),
-        sample(w),
-        el("span", { class: "inline-thumb", style: thumbStyle(w), "aria-hidden": "true" })
+        el("span", { class: "cat", text: meta(w) }),
+        cover(w, true) ? el("img", { class: "inline-thumb", src: cover(w, true), alt: "", loading: "lazy", style: "object-position:" + (w.focus || "center") }) : null
       ]);
-      a.addEventListener("mouseenter", function () { preview.style.cssText = thumbStyle(w); preview.classList.add("show"); });
-      a.addEventListener("mouseleave", function () { preview.classList.remove("show"); });
-      a.addEventListener("focus", function () { preview.style.cssText = thumbStyle(w); preview.classList.add("show"); });
-      a.addEventListener("blur", function () { preview.classList.remove("show"); });
+      function show(y) {
+        setCover(preview, w, true);
+        preview.classList.toggle("tall", isReel(w));
+        placePreview(preview, i % 2 === 0, y);
+        preview.classList.add("show");
+      }
+      function hide() { preview.classList.remove("show"); }
+      a.addEventListener("mouseenter", function (e) { show(e.clientY); });
+      a.addEventListener("mousemove", function (e) { placePreview(preview, i % 2 === 0, e.clientY); });
+      a.addEventListener("mouseleave", hide);
+      a.addEventListener("focus", function () { show(a.getBoundingClientRect().top + 40); });
+      a.addEventListener("blur", hide);
       ul.appendChild(el("li", { class: i % 2 ? "right" : "left" }, [a]));
     });
   }
-  document.addEventListener("mousemove", function (e) {
-    var p = document.getElementById("preview");
-    if (!p) return;
-    // a prévia aparece na metade oposta à do cursor, para nunca cobrir o texto
-    var onLeft = e.clientX < window.innerWidth / 2;
-    p.style.left = (onLeft ? window.innerWidth * 0.75 - 160 : window.innerWidth * 0.25 - 160) + "px";
-    p.style.top = Math.min(e.clientY - 90, window.innerHeight - 220) + "px";
-  });
+  // a prévia aparece na coluna oposta à do item, para nunca cobrir o texto dele
+  function placePreview(p, itemOnLeft, y) {
+    var w = p.offsetWidth, h = p.offsetHeight;
+    p.style.left = window.innerWidth * (itemOnLeft ? 0.75 : 0.25) - w / 2 + "px";
+    p.style.top = Math.max(80, Math.min(y - h / 2, window.innerHeight - h - 16)) + "px";
+  }
 
   // ---------- projeto ----------
   function renderProject() {
@@ -164,20 +177,30 @@
         allow: "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", loading: "lazy" }));
     } else if (v.type === "file" && v.src) {
       stage.appendChild(el("video", { src: v.src, controls: "", playsinline: "", preload: "metadata", poster: w.thumb || "" }));
+    } else if (v.type === "instagram" && v.src && v.embed === false) {
+      stage.className += " poster tall"; setCover(stage, w, true);
+      stage.appendChild(el("a", { class: "btn solid", href: v.src, target: "_blank", rel: "noopener", text: t("project.watch.instagram") + " ↗" }));
     } else if (v.type === "instagram" && v.src) {
       stage.className += " ig";
       stage.appendChild(el("iframe", { src: v.src.replace(/\/?$/, "/") + "embed", title: wTitle(w), loading: "lazy", allowfullscreen: "", scrolling: "no" }));
     } else {
-      stage.className += " poster"; stage.setAttribute("style", thumbStyle(w));
+      stage.className += " poster"; setCover(stage, w);
       stage.appendChild(el("p", { class: "soon", text: t("project.empty") }));
     }
 
     root.appendChild(el("a", { class: "back", href: "work.html", text: "← " + t("project.back") }));
     root.appendChild(stage);
-    if (v.type === "instagram" && v.src) root.appendChild(el("p", { class: "igfallback" }, [el("a", { href: v.src, target: "_blank", rel: "noopener", text: t("project.watch.instagram") + " ↗" })]));
+    if (v.type === "instagram" && v.src && v.embed !== false) root.appendChild(el("p", { class: "igfallback" }, [el("a", { href: v.src, target: "_blank", rel: "noopener", text: t("project.watch.instagram") + " ↗" })]));
+    function fact(k, val) { return val ? el("div", {}, [el("dt", { text: t(k) }), el("dd", { text: val })]) : null; }
     root.appendChild(el("div", { class: "pmeta" }, [
-      el("div", {}, [el("p", { class: "brand", text: w.brand }), el("h1", { text: wTitle(w) }), sample(w)]),
-      el("div", {}, [el("p", { text: w.desc[lang] }), el("p", { class: "cat", text: [catName(w.cat), w.year].filter(Boolean).join(" · ") })])
+      el("div", {}, [el("p", { class: "brand", text: w.brand }), el("h1", { text: wTitle(w) })]),
+      el("dl", {}, [
+        fact("project.role", w.role && w.role[lang]),
+        fact("project.client", w.client),
+        fact("project.cat", catName(w.cat)),
+        fact("project.year", (w.date || "").slice(0, 4)),
+        w.desc && w.desc[lang] ? el("p", { text: w.desc[lang] }) : null
+      ])
     ]));
     root.appendChild(el("a", { class: "next", href: wUrl(next) }, [
       el("small", { text: t("project.next") }), el("strong", { text: next.brand + " — " + wTitle(next) + " →" })

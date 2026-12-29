@@ -5,7 +5,7 @@ Site estático (HTML/CSS/JS, sem build), bilíngue PT/EN, pronto para GitHub Pag
 ## Como editar
 Todo o conteúdo fica em `js/data.js` (trabalhos, marcas, categorias, contatos).
 Textos fixos nos dois idiomas ficam em `js/i18n.js`.
-Itens com `placeholder: true` são exemplos: troque ou remova.
+Os campos de cada trabalho estão explicados no topo desse arquivo.
 
 - Logos das marcas: coloque em `assets/brands/` e informe `logo` em `brands`.
 - Capas: `assets/thumbs/` e `thumb` no trabalho.
