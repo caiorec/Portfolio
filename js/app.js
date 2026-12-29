@@ -131,7 +131,7 @@
     var b = document.getElementById("brands");
     b.innerHTML = "";
     S.brands.forEach(function (br) {
-      b.appendChild(el("li", {}, [br.logo ? el("img", { src: br.logo, alt: br.name, loading: "lazy" }) : el("span", { text: br.name })]));
+      b.appendChild(el("li", {}, [br.logo ? el("img", { src: br.logo, alt: br.name, width: br.w, height: br.h, loading: "lazy" }) : el("span", { text: br.name })]));
     });
     var mail = document.getElementById("mail");
     if (S.email) { mail.href = "mailto:" + S.email; mail.textContent = S.email; }
