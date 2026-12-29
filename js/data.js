@@ -5,7 +5,7 @@
     id        endereço da página do projeto (project.html?id=...)
     brand     linha em negrito: marca ou artista
     title     título em português e inglês
-    cat       eventos | publicidade | clipes | institucional
+    cat       eventos | publicidade | clipes | programas | institucional
     date      data de publicação (a lista é ordenada pela mais recente)
     client    agência, selo ou produtora ("" esconde)
     featured  posição nos destaques da home, de 1 a 6 (0 = fora dos destaques)
@@ -43,6 +43,7 @@ window.SITE = {
     { id: "eventos",       pt: "Eventos",       en: "Events" },
     { id: "publicidade",   pt: "Publicidade",   en: "Advertising" },
     { id: "clipes",        pt: "Clipes",        en: "Music videos" },
+    { id: "programas",     pt: "Programas",     en: "Shows" },
     { id: "institucional", pt: "Institucional", en: "Corporate" }
   ],
   works: [
@@ -54,8 +55,12 @@ window.SITE = {
       cat: "clipes", date: "2026-12-18", client: "Hitlab", featured: 0,
       role: { pt: "Operação de câmera e edição", en: "Camera operator and editing" },
       video: { type: "youtube", src: "Gtn6JfbXgwA" } },
+    { id: "a-sacada-marcelo-castro-lima", brand: "A Sacada", title: { pt: "Marcelo Castro Lima", en: "Marcelo Castro Lima" },
+      cat: "programas", date: "2026-12-17", client: "California Originals", featured: 0,
+      role: { pt: "Operação de câmera e assistência técnica", en: "Camera operator and technical assistant" },
+      video: { type: "youtube", src: "VVVZqWdJhPM" } },
     { id: "a-sacada-fernando-nardini", brand: "A Sacada", title: { pt: "Fernando Nardini", en: "Fernando Nardini" },
-      cat: "institucional", date: "2026-12-17", client: "California Originals", featured: 0,
+      cat: "programas", date: "2026-12-17", client: "California Originals", featured: 0,
       role: { pt: "Operação de câmera e assistência técnica", en: "Camera operator and technical assistant" },
       video: { type: "youtube", src: "36Q8Gr63p68" } },
     { id: "ruan-vitor-mestrinho-dona-do-meu-coracao", brand: "Ruan Vitor Vaqueirinho & Mestrinho", title: { pt: "Dona do Meu Coração, Raízes do Futuro", en: "Dona do Meu Coração, Raízes do Futuro" },
@@ -67,13 +72,17 @@ window.SITE = {
       role: { pt: "Direção, operação de câmera e color grading", en: "Directing, camera operation and color grading" },
       video: { type: "youtube", src: "dLXoegRDZ4k" } },
     { id: "a-sacada-bruno-soares", brand: "A Sacada", title: { pt: "Bruno Soares", en: "Bruno Soares" },
-      cat: "institucional", date: "2026-12-03", client: "California Originals", featured: 0,
+      cat: "programas", date: "2026-12-03", client: "California Originals", featured: 0,
       role: { pt: "Operação de câmera e assistência técnica", en: "Camera operator and technical assistant" },
       video: { type: "youtube", src: "xIxyB_6Ql8Q" } },
     { id: "california-content-house", brand: "Agência California", title: { pt: "California Content House", en: "California Content House" },
       cat: "institucional", date: "2026-12-03", client: "", featured: 0,
       role: { pt: "Edição", en: "Editing" },
       video: { type: "youtube", src: "FReumgGSkLs" } },
+    { id: "de-frente-pro-capitao-igor-kannario", brand: "De Frente pro Capitão", title: { pt: "Igor Kannário, temporada 2, episódio 1", en: "Igor Kannário, season 2, episode 1" },
+      cat: "programas", date: "2026-11-26", client: "", featured: 0,
+      role: { pt: "Operação de câmera", en: "Camera operator" },
+      video: { type: "youtube", src: "rBxkqz9qhQM" } },
     { id: "shook-na-vozz-ghetto-melody", brand: "Shook Na Vozz", title: { pt: "Ghetto Melody, ao vivo", en: "Ghetto Melody, live" },
       cat: "clipes", date: "2026-11-12", client: "Hitlab", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
