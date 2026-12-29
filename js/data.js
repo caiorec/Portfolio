@@ -32,18 +32,21 @@ window.SITE = {
     desktop: { src: "assets/reel/reel.mp4", poster: "assets/reel/reel.jpg" },
     mobile: { src: "assets/reel/reel-m.mp4", poster: "assets/reel/reel-m.jpg" }
   },
-  // logos brancas com fundo transparente. w e h: tamanho na tela, em pixels, ajustado para
+  // logos brancas com fundo transparente, que passam em carrossel nesta ordem. w e h: tamanho na tela, em pixels, ajustado para
   // todas terem o mesmo peso visual. Sem logo, o nome aparece escrito: { name: "Marca" }
   brands: [
     { name: "Brahma", logo: "assets/brands/brahma.webp", w: 124, h: 39 },
     { name: "Guaraná Antarctica", logo: "assets/brands/guarana.webp", w: 191, h: 43 },
-    { name: "Beats", logo: "assets/brands/beats.webp", w: 151, h: 28 },
     { name: "Sebrae", logo: "assets/brands/sebrae.webp", w: 100, h: 54 },
-    { name: "iFood", logo: "assets/brands/ifood.webp", w: 108, h: 57 },
+    { name: "Beats", logo: "assets/brands/beats.webp", w: 151, h: 28 },
+    { name: "GWM", logo: "assets/brands/gwm.webp", w: 69, h: 62 },
     { name: "Meio & Mensagem", logo: "assets/brands/meio-e-mensagem.webp", w: 211, h: 27 },
+    { name: "iFood", logo: "assets/brands/ifood.webp", w: 108, h: 57 },
+    { name: "Una", logo: "assets/brands/una.webp", w: 136, h: 39 },
+    { name: "Yacht Clube da Bahia", logo: "assets/brands/yacht-clube-da-bahia.webp", w: 76, h: 76 },
+    { name: "ACT Investimentos", logo: "assets/brands/act-investimentos.webp", w: 229, h: 37 },
     { name: "Ânima Educação", logo: "assets/brands/anima.webp", w: 119, h: 52 },
-    { name: "QPC", logo: "assets/brands/qpc.webp", w: 116, h: 36 },
-    { name: "ACT Investimentos", logo: "assets/brands/act-investimentos.webp", w: 229, h: 37 }
+    { name: "QPC", logo: "assets/brands/qpc.webp", w: 116, h: 36 }
   ],
   categories: [
     { id: "eventos",       pt: "Eventos",       en: "Events" },

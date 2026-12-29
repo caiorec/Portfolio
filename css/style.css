@@ -67,12 +67,21 @@ section { padding: 72px var(--pad); }
 
 .brands-sec { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   background: radial-gradient(60% 120% at 12% 40%, #1b1b1c 0%, transparent 70%), radial-gradient(45% 120% at 78% 0%, #171313 0%, transparent 70%), #05070b; }
-#brands { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 0; max-width: 1320px; margin: 0 auto; padding: 16px 0 24px; }
-#brands li { flex: 0 0 20%; height: 58px; display: flex; align-items: center; justify-content: center; }
-#brands img { height: auto; max-width: 82%; opacity: .95; }
-#brands li span { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: clamp(1rem, 2vw, 1.5rem); color: #f3f3f4; }
-@media (max-width: 1100px) { #brands li { flex-basis: 33.333%; } }
-@media (max-width: 600px) { #brands { gap: 36px 0; } #brands li { flex-basis: 50%; } #brands img { zoom: .84; } }
+/* carrossel das marcas: a lista entra três vezes (js/app.js) e anda uma lista por volta, sem emenda aparente */
+.marquee { overflow: hidden; margin: 0 calc(-1 * var(--pad));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+#brands { list-style: none; display: flex; width: max-content; margin: 0; padding: 12px 0 16px; animation: marcas 55s linear infinite; will-change: transform; }
+#brands li { flex: none; height: 80px; padding: 0 56px; display: flex; align-items: center; justify-content: center; }
+#brands img { max-width: none; height: auto; opacity: .95; }
+#brands li span { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 1.4rem; color: #f3f3f4; white-space: nowrap; }
+@keyframes marcas { to { transform: translate3d(calc(-100% / 3), 0, 0); } }
+@media (hover: hover) { .marquee:hover #brands { animation-play-state: paused; } }
+@media (max-width: 600px) { #brands li { padding: 0 32px; } #brands img { zoom: .84; } #brands { animation-duration: 40s; } }
+/* quem pede menos movimento no sistema vê as logos paradas, em linhas */
+@media (prefers-reduced-motion: reduce) {
+  #brands { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 32px; }
+  #brands li[aria-hidden] { display: none; }
+}
 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1200px; }
 .two p { color: #cfccc4; font-size: 1.1rem; max-width: 52ch; }
