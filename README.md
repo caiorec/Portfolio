@@ -9,6 +9,7 @@ Os campos de cada trabalho estão explicados no topo desse arquivo.
 
 - Logos das marcas: coloque em `assets/brands/` e informe `logo` em `brands`.
 - Capas: `assets/thumbs/` e `thumb` no trabalho.
+- Vídeo de fundo da home: `reel` em `js/data.js`, arquivos em `assets/reel/` (horizontal para computador, vertical para celular, ambos sem som).
 - Vídeos: YouTube (id), Instagram (link) ou arquivo local (`assets/videos/`).
 
 ## Ver localmente

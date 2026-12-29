@@ -92,8 +92,30 @@
     document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
   }
 
+  // ---------- vídeo de fundo da home ----------
+  function renderReel() {
+    var hero = document.getElementById("hero"), r = S.reel;
+    if (!r) return;
+    var btn = document.getElementById("reel-btn"), v = document.getElementById("reel");
+    function label() { btn.textContent = t(v.paused ? "hero.play" : "hero.pause"); }
+    if (v) { label(); return; } // troca de idioma: mantém o vídeo rodando
+    var f = window.matchMedia("(max-width: 760px)").matches && r.mobile ? r.mobile : r.desktop;
+    v = el("video", { id: "reel", poster: f.poster, loop: "", playsinline: "", preload: "auto", tabindex: "-1", "aria-hidden": "true" });
+    v.muted = true; v.defaultMuted = true; // sem isto o navegador bloqueia o início automático
+    btn = el("button", { id: "reel-btn", type: "button", onclick: function () { if (v.paused) v.play().catch(function () {}); else v.pause(); } });
+    v.addEventListener("play", label); v.addEventListener("pause", label);
+    v.src = f.src;
+    hero.classList.add("has-reel");
+    hero.insertBefore(v, hero.firstChild);
+    hero.appendChild(btn);
+    label();
+    // quem pede menos movimento no sistema vê a imagem parada e pode tocar pelo botão
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(function () {});
+  }
+
   // ---------- home ----------
   function renderHome() {
+    renderReel();
     var feat = document.getElementById("featured");
     feat.innerHTML = "";
     S.works.filter(function (w) { return w.featured; }).sort(function (x, y) { return x.featured - y.featured; }).slice(0, 6).forEach(function (w) {
@@ -140,6 +162,7 @@
       function show(y) {
         setCover(preview, w, true);
         preview.classList.toggle("tall", isReel(w));
+        preview.style.aspectRatio = w.ratio || "";
         placePreview(preview, i % 2 === 0, y);
         preview.classList.add("show");
       }
@@ -179,6 +202,7 @@
       stage.appendChild(el("video", { src: v.src, controls: "", playsinline: "", preload: "metadata", poster: w.thumb || "" }));
     } else if (v.type === "instagram" && v.src && v.embed === false) {
       stage.className += " poster tall"; setCover(stage, w, true);
+      if (w.ratio) { stage.className += " sheet"; stage.style.aspectRatio = w.ratio; } // cartaz: botão embaixo, para não cobrir o texto
       stage.appendChild(el("a", { class: "btn solid", href: v.src, target: "_blank", rel: "noopener", text: t("project.watch.instagram") + " ↗" }));
     } else if (v.type === "instagram" && v.src) {
       stage.className += " ig";

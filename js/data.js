@@ -16,12 +16,20 @@
               type "file"      -> src = caminho do arquivo (ex.: "assets/videos/meu.mp4")
     thumb     capa; vídeos do YouTube usam a capa do próprio YouTube se ficar sem
     focus     parte da capa vertical que aparece no recorte horizontal
+    ratio     proporção da capa quando ela não é 9:16 nem 16:9 (ex.: "3/4" para cartaz)
+    desc      texto curto na página do projeto em português e inglês (opcional)
 */
 window.SITE = {
   name: "Caio Soares",
   email: "", // ainda a criar; enquanto vazio, o contato mostra o Instagram
   instagram: "https://www.instagram.com/kaioh.rec/",
   youtube: "", // vazio esconde o link do rodapé
+  // vídeo de fundo do topo da home (sem som, em loop). "mobile" é a versão vertical para celular.
+  // Para tirar o vídeo e voltar ao fundo preto: reel: null
+  reel: {
+    desktop: { src: "assets/reel/reel.mp4", poster: "assets/reel/reel.jpg" },
+    mobile: { src: "assets/reel/reel-m.mp4", poster: "assets/reel/reel-m.jpg" }
+  },
   brands: [
     { name: "Brahma" },
     { name: "Guaraná" },
@@ -86,18 +94,24 @@ window.SITE = {
       cat: "publicidade", date: "2026-07-24", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "youtube", src: "qbgyNm7emy4" } },
-    { id: "brahma-arena-n1-3", brand: "Brahma", title: { pt: "Arena Nº1, Copa do Mundo 2026, vídeo 3", en: "Arena Nº1, 2026 World Cup, video 3" },
+    { id: "brahma-arena-n1-3", brand: "Brahma", title: { pt: "Arena Nº1 Salvador: Brasil x Noruega", en: "Arena Nº1 Salvador: Brazil v Norway" },
       cat: "eventos", date: "2026-06-30", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DaORBwfhtk8/", embed: false } },
-    { id: "brahma-arena-n1-2", brand: "Brahma", title: { pt: "Arena Nº1, Copa do Mundo 2026, vídeo 2", en: "Arena Nº1, 2026 World Cup, video 2" },
+      video: { type: "instagram", src: "https://www.instagram.com/reel/DaORBwfhtk8/", embed: false },
+      thumb: "assets/thumbs/brahma-arena-n1-3.jpg", ratio: "3/4", focus: "50% 50%",
+      desc: { pt: "Evento da Brahma com transmissão do jogo na Copa do Mundo de 2026 e shows de Filhos de Jorge e Priscila Senna.", en: "Brahma event with a live screening of the 2026 World Cup match and shows by Filhos de Jorge and Priscila Senna." } },
+    { id: "brahma-arena-n1-2", brand: "Brahma", title: { pt: "Arena Nº1 Salvador: Brasil x Escócia", en: "Arena Nº1 Salvador: Brazil v Scotland" },
       cat: "eventos", date: "2026-06-25", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DaBpg2nhNkK/", embed: false } },
-    { id: "brahma-arena-n1-1", brand: "Brahma", title: { pt: "Arena Nº1, Copa do Mundo 2026, vídeo 1", en: "Arena Nº1, 2026 World Cup, video 1" },
+      video: { type: "instagram", src: "https://www.instagram.com/reel/DaBpg2nhNkK/", embed: false },
+      thumb: "assets/thumbs/brahma-arena-n1-2.jpg", ratio: "3/4", focus: "50% 50%",
+      desc: { pt: "Evento da Brahma com transmissão do jogo na Copa do Mundo de 2026 e shows de BenzaDeus, Diggo e Parangolé.", en: "Brahma event with a live screening of the 2026 World Cup match and shows by BenzaDeus, Diggo and Parangolé." } },
+    { id: "brahma-arena-n1-1", brand: "Brahma", title: { pt: "Arena Nº1 Salvador: Brasil x Haiti", en: "Arena Nº1 Salvador: Brazil v Haiti" },
       cat: "eventos", date: "2026-06-20", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DZ0S1xPh3AH/", embed: false } },
+      video: { type: "instagram", src: "https://www.instagram.com/reel/DZ0S1xPh3AH/", embed: false },
+      thumb: "assets/thumbs/brahma-arena-n1-1.jpg", ratio: "3/4", focus: "50% 50%",
+      desc: { pt: "Evento da Brahma com transmissão do jogo na Copa do Mundo de 2026 e shows de Bell Marques e O Kanalha.", en: "Brahma event with a live screening of the 2026 World Cup match and shows by Bell Marques and O Kanalha." } },
     { id: "hitlab-rediscobrindo-thriller", brand: "Hitlab", title: { pt: "Rediscobrindo: Thriller", en: "Rediscobrindo: Thriller" },
       cat: "institucional", date: "2026-05-08", client: "California Creators", featured: 0,
       role: { pt: "Operação de câmera e edição", en: "Camera operator and editing" },
