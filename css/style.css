@@ -1,3 +1,6 @@
+/* Times New Roman do próprio aparelho; onde ela não existe (Android), entra a Tinos, que tem o mesmo desenho e as mesmas larguras */
+@font-face { font-family: "Times do site"; font-weight: 400; font-display: swap;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), url("../assets/fonts/tinos.woff2") format("woff2"); }
 :root {
   --bg: #0e0e0e;
   --fg: #f2f0ea;
@@ -5,9 +8,9 @@
   --line: #2a2a2a;
   --accent: #ff3b2f;
   --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --serif: "Times do site", "Times New Roman", Times, serif;
   --pad: clamp(16px, 3vw, 40px);
-  --peek: clamp(130px, 16.4vh, 190px); /* quanto dos principais trabalhos aparece logo na abertura */
+  --peek: clamp(130px, 15.6vh, 180px); /* quanto dos principais trabalhos aparece logo na abertura */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -20,7 +23,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* header */
 #site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 18px var(--pad); background: linear-gradient(var(--bg) 60%, transparent); }
-.logo { font-weight: 800; font-style: italic; font-size: 1.6rem; letter-spacing: -0.03em; margin-right: auto; }
+.logo { font-family: var(--serif); font-size: 1.6rem; letter-spacing: -0.01em; margin-right: auto; white-space: nowrap; }
+.nome { font-family: var(--serif); font-size: 1.08em; } /* seu nome no meio de um texto */
 .nav { display: flex; gap: 28px; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
 .nav a:hover { color: var(--accent); }
 .lang { display: flex; gap: 2px; font-size: .75rem; letter-spacing: .1em; }
@@ -30,13 +34,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* tipografia */
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; }
-h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+h2 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
 .btn { display: inline-block; border: 1px solid var(--fg); padding: 12px 22px; text-transform: uppercase; font-size: .8rem; letter-spacing: .1em; transition: .2s; }
 .btn:hover { background: var(--fg); color: var(--bg); }
 
 /* home */
 .hero { min-height: calc(100vh - 76px - var(--peek)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px var(--pad); }
-.hero h1 { font-size: clamp(3.4rem, 5.8vw, 6.6rem); }
+.hero h1 { font-size: clamp(2.75rem, 4.5vw, 5.2rem); }
 section { padding: 72px var(--pad); }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 32px; }
 .more { margin-top: 56px; text-align: center; }
@@ -46,14 +50,14 @@ section { padding: 72px var(--pad); }
   /* com 7 destaques, o primeiro ocupa a linha toda e a grade fecha sem buraco */
   .grid .card:first-child:nth-last-child(6n+1) { grid-column: 1 / -1; }
   .grid .card:first-child:nth-last-child(6n+1) .thumb { aspect-ratio: 21/9; }
-  .grid .card:first-child:nth-last-child(6n+1) .card-meta span { font-size: 1.9rem; line-height: 1.15; }
+  .grid .card:first-child:nth-last-child(6n+1) .card-meta span { font-size: 1.55rem; line-height: 1.15; }
 }
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .grid .card { grid-column: span 2; }
   /* com 8 destaques, os dois primeiros dividem a primeira linha */
   .grid .card:first-child:nth-last-child(6n+2), .grid .card:first-child:nth-last-child(6n+2) + .card { grid-column: span 3; }
-  .grid .card:first-child:nth-last-child(6n+2) .card-meta span, .grid .card:first-child:nth-last-child(6n+2) + .card .card-meta span { font-size: 1.6rem; line-height: 1.15; }
+  .grid .card:first-child:nth-last-child(6n+2) .card-meta span, .grid .card:first-child:nth-last-child(6n+2) + .card .card-meta span { font-size: 1.3rem; line-height: 1.15; }
 }
 .card { display: block; }
 .thumb-wrap { overflow: hidden; }
@@ -61,7 +65,7 @@ section { padding: 72px var(--pad); }
 .card:hover .thumb { transform: scale(1.02); }
 .card-meta { display: grid; gap: 2px; margin-top: 12px; }
 .card-meta strong { text-transform: uppercase; font-weight: 800; letter-spacing: .02em; }
-.card-meta span { font-family: var(--serif); font-size: 1.25rem; text-transform: uppercase; font-weight: 400; }
+.card-meta span { font-family: var(--serif); font-size: 1.05rem; text-transform: uppercase; font-weight: 400; }
 .card-meta small, .cat { color: var(--muted); font-size: .8rem; }
 
 .brands-sec { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -84,7 +88,7 @@ section { padding: 72px var(--pad); }
 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1200px; }
 .two p { color: #cfccc4; font-size: 1.1rem; max-width: 52ch; }
-.mail { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 3rem); border-bottom: 1px solid var(--accent); display: inline-block; margin-top: 16px; }
+.mail { font-family: var(--serif); font-size: clamp(1.4rem, 3.3vw, 2.5rem); border-bottom: 1px solid var(--accent); display: inline-block; margin-top: 16px; }
 
 /* lista de trabalhos (estilo split) */
 .work-head { padding: 24px var(--pad) 0; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; }
@@ -101,7 +105,7 @@ section { padding: 72px var(--pad); }
 #worklist li.right { margin-left: 50%; padding-left: 20px; }
 #worklist a { display: inline-block; }
 #worklist .brand { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
-#worklist .ttl { display: block; font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2.2rem); text-transform: uppercase; line-height: 1.05; transition: color .2s; }
+#worklist .ttl { display: block; font-family: var(--serif); font-size: clamp(1.15rem, 2.1vw, 1.8rem); text-transform: uppercase; line-height: 1.05; transition: color .2s; }
 #worklist a:hover .ttl, #worklist a:focus-visible .ttl { color: var(--accent); }
 #worklist .cat { display: block; margin-top: 4px; }
 .inline-thumb { display: none; }
@@ -118,14 +122,14 @@ section { padding: 72px var(--pad); }
 .stage .soon { color: var(--muted); }
 .pmeta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; margin: 32px 0 56px; }
 .pmeta .brand { text-transform: uppercase; font-weight: 800; }
-.pmeta h1 { font-size: clamp(2.2rem, 5vw, 4rem); text-transform: uppercase; }
+.pmeta h1 { font-size: clamp(1.75rem, 4vw, 3.2rem); text-transform: uppercase; }
 .pmeta p { color: #cfccc4; }
 .pmeta dl { display: grid; gap: 14px; align-content: start; }
 .pmeta dt { color: var(--muted); font-size: .8rem; }
 .pmeta dd { color: var(--fg); max-width: 52ch; }
 .next { display: block; border-top: 1px solid var(--line); padding-top: 24px; }
 .next small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; }
-.next strong { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.4rem); text-transform: uppercase; }
+.next strong { font-family: var(--serif); font-weight: 400; font-size: clamp(1.25rem, 2.5vw, 2rem); text-transform: uppercase; }
 .next:hover strong { color: var(--accent); }
 
 /* footer */

@@ -80,16 +80,26 @@
   function renderFooter() {
     var f = document.getElementById("site-footer");
     f.innerHTML = "";
-    f.appendChild(el("span", { text: "© " + new Date().getFullYear() + " " + S.name + ". " + t("footer.rights") }));
+    f.appendChild(setText(el("span", {}), "© " + new Date().getFullYear() + " " + S.name + ". " + t("footer.rights")));
     f.appendChild(el("span", { class: "social" }, [
       S.instagram ? el("a", { href: S.instagram, target: "_blank", rel: "noopener", text: "Instagram" }) : null,
       S.youtube ? el("a", { href: S.youtube, target: "_blank", rel: "noopener", text: "YouTube" }) : null
     ]));
   }
 
+  // escreve um texto com o seu nome na fonte dos títulos
+  function setText(n, txt) {
+    n.textContent = "";
+    txt.split(S.name).forEach(function (part, i) {
+      if (i) n.appendChild(el("span", { class: "nome", text: S.name }));
+      n.appendChild(document.createTextNode(part));
+    });
+    return n;
+  }
+
   function applyStatic() {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-    document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n]").forEach(function (n) { setText(n, t(n.getAttribute("data-i18n"))); });
   }
 
   // ---------- vídeo de fundo da home ----------
