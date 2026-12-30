@@ -7,6 +7,7 @@
   --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --pad: clamp(16px, 3vw, 40px);
+  --peek: clamp(190px, 29vh, 290px); /* quanto dos principais trabalhos aparece logo na abertura */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -35,8 +36,13 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
 .btn:hover { background: var(--fg); color: var(--bg); }
 
 /* home */
-.hero { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 40px var(--pad); max-width: 1200px; }
-.hero h1 { font-size: clamp(2.8rem, 8vw, 7rem); margin-bottom: 36px; max-width: 14ch; }
+.hero { min-height: calc(100vh - 76px - var(--peek)); display: flex; flex-direction: column; justify-content: center; padding: 24px var(--pad) 40px; max-width: 1200px; }
+.hero h1 { margin-bottom: 28px; }
+/* nome escrito à mão: os traços grossos correm por baixo do contorno da letra e vão revelando o nome */
+.sign { display: block; width: min(100%, 940px, 104vh); height: auto; color: var(--fg); overflow: visible; }
+.sign g path { stroke-dasharray: var(--l) 9999; animation: escrever var(--t) linear calc(var(--d) + .5s) both; }
+@keyframes escrever { 0% { stroke-dashoffset: var(--l); opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sign g path { animation: none; stroke-dasharray: none; } }
 section { padding: 72px var(--pad); }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 32px; }
 .sec-head a { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
@@ -167,12 +173,15 @@ section { padding: 72px var(--pad); }
 .stage.poster.sheet .btn::before { inset: auto; left: 50%; bottom: calc(100% + 20px); width: min(100vw - 2 * var(--pad), 420px); aspect-ratio: 3/4; transform: translateX(-50%); }
 
 /* topo da home com vídeo de fundo */
-.hero.has-reel { position: relative; isolation: isolate; overflow: hidden; max-width: none; min-height: 100vh; min-height: 100svh; margin-top: -76px; padding-top: 116px; background: #0e0e0e; }
+.hero.has-reel { position: relative; isolation: isolate; overflow: hidden; max-width: none; min-height: 100vh; min-height: 100svh; margin-top: -76px; padding-top: 92px; padding-bottom: calc(var(--peek) + 32px); background: #0e0e0e; }
+/* os principais trabalhos sobem por cima do fim do vídeo */
+.hero.has-reel + .works { position: relative; z-index: 1; margin-top: calc(-1 * var(--peek)); padding-top: 0; }
+.hero.has-reel + .works .sec-head a:not(:hover) { color: #cfccc4; }
 .hero.has-reel::after { content: ""; position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(to bottom, rgba(14,14,14,.7), rgba(14,14,14,0) 26%, rgba(14,14,14,0) 62%, var(--bg)),
+  linear-gradient(to bottom, rgba(14,14,14,.7), rgba(14,14,14,0) 26%, rgba(14,14,14,0) 52%, rgba(14,14,14,.82) 78%, var(--bg)),
   linear-gradient(to right, rgba(14,14,14,.45), rgba(14,14,14,0) 70%), rgba(14,14,14,.56); }
 .hero.has-reel .kicker { color: var(--fg); }
 #reel { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-#reel-btn { position: absolute; right: var(--pad); bottom: 28px; padding: 8px 0; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--fg); border-bottom: 1px solid currentColor; }
+#reel-btn { position: absolute; right: var(--pad); bottom: calc(var(--peek) + 36px); padding: 8px 0; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--fg); border-bottom: 1px solid currentColor; }
 #reel-btn:hover { color: var(--accent); }
 body[data-page="home"] #site-header { background: linear-gradient(rgba(14,14,14,.85), rgba(14,14,14,0)); }
