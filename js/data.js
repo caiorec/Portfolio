@@ -18,6 +18,7 @@
               type "file"      -> src = caminho do arquivo (ex.: "assets/videos/meu.mp4");
                                   tall: true quando o vídeo é vertical; post guarda o link
                                   do Instagram só como referência, não aparece no site
+                                  cover: capa só da página do vídeo, para quando thumb é um cartaz (opcional)
     thumb     capa; vídeos do YouTube usam a capa do próprio YouTube se ficar sem
     focus     parte da capa vertical que aparece no recorte horizontal
     ratio     proporção da capa quando ela não é 9:16 nem 16:9 (ex.: "3/4" para cartaz)
@@ -170,12 +171,12 @@ window.SITE = {
       cat: "publicidade", date: "2026-07-24", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
       video: { type: "youtube", src: "qbgyNm7emy4" } },
-    { id: "brahma-arena-n1-3", brand: "Brahma", title: { pt: "Arena Nº1 Salvador: Brasil x Noruega", en: "Arena Nº1 Salvador: Brazil v Norway" },
+    { id: "brahma-arena-n1-3", brand: "Brahma", title: { pt: "Arena Nº1 Salvador: Brasil x Japão", en: "Arena Nº1 Salvador: Brazil v Japan" },
       cat: "eventos", date: "2026-06-30", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DaORBwfhtk8/", embed: false },
-      thumb: "assets/thumbs/brahma-arena-n1-3.jpg", ratio: "3/4", focus: "50% 50%",
-      desc: { pt: "Evento da Brahma com transmissão do jogo na Copa do Mundo de 2026 e shows de Filhos de Jorge e Priscila Senna.", en: "Brahma event with a live screening of the 2026 World Cup match and shows by Filhos de Jorge and Priscila Senna." } },
+      video: { type: "file", src: "assets/videos/brahma-arena-n1-3.mp4", tall: true, post: "https://www.instagram.com/reel/DaORBwfhtk8/" },
+      thumb: "assets/thumbs/brahma-arena-n1-3.jpg", focus: "50% 32%",
+      desc: { pt: "Evento da Brahma com transmissão do jogo na Copa do Mundo de 2026 e shows de Papazoni e Mari Fernandez.", en: "Brahma event with a live screening of the 2026 World Cup match and shows by Papazoni and Mari Fernandez." } },
     { id: "qpc-xua", brand: "QPC Incorporadora", title: { pt: "Xuá Itacimirim, com GWM", en: "Xuá Itacimirim, with GWM" },
       cat: "publicidade", date: "2026-06-26", client: "", featured: 2,
       role: { pt: "Direção, operação de câmera e drone", en: "Directing, camera operation and drone" },
@@ -183,13 +184,13 @@ window.SITE = {
     { id: "brahma-arena-n1-2", brand: "Brahma", title: { pt: "Arena Nº1 Salvador: Brasil x Escócia", en: "Arena Nº1 Salvador: Brazil v Scotland" },
       cat: "eventos", date: "2026-06-25", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DaBpg2nhNkK/", embed: false },
+      video: { type: "file", src: "assets/videos/brahma-arena-n1-2.mp4", tall: true, cover: "assets/thumbs/brahma-arena-n1-2-video.jpg", post: "https://www.instagram.com/reel/DaBpg2nhNkK/" },
       thumb: "assets/thumbs/brahma-arena-n1-2.jpg", ratio: "3/4", focus: "50% 50%",
       desc: { pt: "Evento da Brahma com transmissão do jogo na Copa do Mundo de 2026 e shows de BenzaDeus, Diggo e Parangolé.", en: "Brahma event with a live screening of the 2026 World Cup match and shows by BenzaDeus, Diggo and Parangolé." } },
     { id: "brahma-arena-n1-1", brand: "Brahma", title: { pt: "Arena Nº1 Salvador: Brasil x Haiti", en: "Arena Nº1 Salvador: Brazil v Haiti" },
       cat: "eventos", date: "2026-06-20", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DZ0S1xPh3AH/", embed: false },
+      video: { type: "file", src: "assets/videos/brahma-arena-n1-1.mp4", tall: true, cover: "assets/thumbs/brahma-arena-n1-1-video.jpg", post: "https://www.instagram.com/reel/DZ0S1xPh3AH/" },
       thumb: "assets/thumbs/brahma-arena-n1-1.jpg", ratio: "3/4", focus: "50% 50%",
       desc: { pt: "Evento da Brahma com transmissão do jogo na Copa do Mundo de 2026 e shows de Bell Marques e O Kanalha.", en: "Brahma event with a live screening of the 2026 World Cup match and shows by Bell Marques and O Kanalha." } },
     { id: "act-benchimol", brand: "ACT Investimentos", title: { pt: "Aula Magna com Guilherme Benchimol", en: "Masterclass with Guilherme Benchimol" },
@@ -267,7 +268,7 @@ window.SITE = {
     { id: "brahma-noite-da-aclamacao", brand: "Brahma", title: { pt: "Léo Santana na Noite da Aclamação", en: "Léo Santana at Noite da Aclamação" },
       cat: "publicidade", date: "2026-01-28", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DUEs9urASEl/", embed: false }, thumb: "assets/thumbs/brahma-noite-da-aclamacao.jpg", focus: "50% 38%" },
+      video: { type: "file", src: "assets/videos/brahma-noite-da-aclamacao.mp4", tall: true, post: "https://www.instagram.com/reel/DUEs9urASEl/" }, thumb: "assets/thumbs/brahma-noite-da-aclamacao.jpg", focus: "50% 38%" },
     { id: "pretachavee-flashback", brand: "PretaChavee", title: { pt: "Flashback", en: "Flashback" },
       cat: "clipes", date: "2025-08-19", client: "Hitlab", featured: 5,
       role: { pt: "Roteiro e direção com Thiago Chuck. Direção de arte, montagem, edição, color grading e motion", en: "Written and directed with Thiago Chuck. Art direction, editing, color grading and motion" },

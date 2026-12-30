@@ -192,7 +192,7 @@
 
   // vídeo do próprio site: capa com botão de play; os controles do navegador só aparecem depois do primeiro toque
   function filePlayer(stage, w) {
-    var video = el("video", { src: w.video.src, playsinline: "", preload: "metadata", poster: w.thumb || "", controlslist: "nodownload", "aria-label": w.brand + ", " + wTitle(w) });
+    var video = el("video", { src: w.video.src, playsinline: "", preload: "metadata", poster: w.video.cover || w.thumb || "", controlslist: "nodownload", "aria-label": w.brand + ", " + wTitle(w) });
     var play = el("button", { type: "button", class: "play", "aria-label": t("project.play") + ": " + w.brand + ", " + wTitle(w), onclick: function () {
       video.controls = true;
       var p = video.play();
