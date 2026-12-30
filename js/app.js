@@ -54,10 +54,11 @@
   function renderHeader() {
     var h = document.getElementById("site-header");
     h.innerHTML = "";
+    var home = document.body.getAttribute("data-page") === "home" ? "" : "./"; // na home, as seções abrem sem recarregar a página
     var nav = el("nav", { class: "nav", id: "nav", "aria-label": "main" }, [
       el("a", { href: "work.html", text: t("nav.work") }),
-      el("a", { href: "index.html#about", text: t("nav.about") }),
-      el("a", { href: "index.html#contact", text: t("nav.contact") })
+      el("a", { href: home + "#about", text: t("nav.about") }),
+      el("a", { href: home + "#contact", text: t("nav.contact") })
     ]);
     var langs = el("div", { class: "lang", role: "group", "aria-label": "language" }, ["pt", "en"].map(function (l) {
       return el("button", { type: "button", class: l === lang ? "on" : "", "aria-pressed": String(l === lang), text: l.toUpperCase(), onclick: function () { setLang(l); } });
@@ -71,7 +72,7 @@
     nav.addEventListener("click", function (e) { // no celular, fecha o menu ao escolher uma seção da mesma página
       if (e.target.tagName === "A" && document.body.classList.contains("nav-open")) menu.click();
     });
-    h.appendChild(el("a", { class: "logo", href: "index.html", text: S.name }));
+    h.appendChild(el("a", { class: "logo", href: "./", text: S.name }));
     h.appendChild(nav);
     h.appendChild(langs);
     h.appendChild(menu);
