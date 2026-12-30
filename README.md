@@ -2,6 +2,8 @@
 
 Site estático (HTML/CSS/JS, sem build), bilíngue PT/EN, pronto para GitHub Pages.
 
+Endereço: https://caiosoares.rec.br/. O arquivo `CNAME` liga o domínio ao GitHub Pages, não apague. No Registro.br, a zona DNS tem quatro linhas A (185.199.108.153, 185.199.109.153, 185.199.110.153 e 185.199.111.153) e `www` como CNAME de `caiorec.github.io`.
+
 ## Como editar
 Todo o conteúdo fica em `js/data.js` (trabalhos, marcas, categorias, contatos).
 Textos fixos nos dois idiomas ficam em `js/i18n.js`.
