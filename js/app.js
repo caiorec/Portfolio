@@ -118,6 +118,20 @@
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(function () {});
   }
 
+  // ---------- barra de cima escurece conforme a página desce ----------
+  function darkenHeader() {
+    var h = document.getElementById("site-header"), title = document.querySelector(".works .sec-head"), waiting = false;
+    function update() {
+      waiting = false;
+      var end = title.getBoundingClientRect().top + window.scrollY - h.offsetHeight - 60; // 60 px antes de o título chegar na barra
+      h.style.setProperty("--dark", Math.min(1, Math.max(0, window.scrollY / Math.max(1, end))).toFixed(3));
+    }
+    function ask() { if (!waiting) { waiting = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    update();
+  }
+
   // ---------- home ----------
   function renderHome() {
     renderReel();
@@ -262,5 +276,8 @@
     if (page === "work") renderWork();
     if (page === "project") renderProject();
   }
-  document.addEventListener("DOMContentLoaded", render);
+  document.addEventListener("DOMContentLoaded", function () {
+    render();
+    if (document.body.getAttribute("data-page") === "home") darkenHeader();
+  });
 })();
