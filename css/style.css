@@ -12,6 +12,7 @@
   --red-fade: linear-gradient(#d3271d, #8f1a14 45%, #2a0c0a); /* letras gigantes */
   --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Times do site", "Times New Roman", Times, serif;
+  --poster: "League Gothic", Impact, sans-serif; /* letra alta e estreita: nome, títulos da home, Sobre mim e Trabalhos */
   --pad: clamp(16px, 3vw, 40px);
   --peek: clamp(130px, 15.6vh, 180px); /* quanto dos principais trabalhos aparece logo na abertura */
 }
@@ -27,7 +28,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* header */
 #site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 18px var(--pad); background: linear-gradient(var(--bg) 60%, transparent); }
-.logo { color: var(--accent); font-family: var(--serif); font-size: 1.6rem; letter-spacing: -0.01em; margin-right: auto; white-space: nowrap; }
+.logo { color: var(--accent); font-family: var(--poster); font-size: 2.15rem; line-height: 40px; letter-spacing: .005em; text-transform: uppercase; margin-right: auto; white-space: nowrap; }
 .nome { font-family: var(--serif); font-size: 1.08em; } /* seu nome no meio de um texto */
 .nav { display: flex; gap: 28px; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
 .nav a:hover, .nav a[aria-current] { color: var(--accent); }
@@ -39,7 +40,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* tipografia */
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; }
 h2 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
-.sec-head h2 { color: var(--accent); }
+.sec-head h2 { color: var(--accent); font-family: var(--poster); font-size: min(9.5vw, clamp(2.7rem, 4.6vw, 4rem)); line-height: .86; letter-spacing: 0; text-transform: uppercase; }
 .btn { display: inline-block; background: var(--red); color: #fff; border: 1px solid var(--red); padding: 14px 26px; text-transform: uppercase; font-size: .8rem; font-weight: 800; letter-spacing: .08em; transition: .2s; }
 .btn:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 
@@ -99,7 +100,7 @@ section { padding: 72px var(--pad); }
 /* sobre mim: letras gigantes atrás, foto recortada no meio e nome com a descrição na frente */
 .about { scroll-margin-top: 42px; position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(640px, 47vw, 900px); padding-top: 0; padding-bottom: 56px; }
 .about-big { position: absolute; z-index: -3; top: 84px; left: var(--pad); width: calc(100% - 2 * var(--pad)); height: 66%; overflow: visible; }
-.about-big text { font-family: "League Gothic", Impact, sans-serif; font-size: 440px; word-spacing: .34em; text-transform: uppercase; }
+.about-big text { font-family: var(--poster); font-size: 440px; word-spacing: .34em; text-transform: uppercase; }
 .about-photo { position: absolute; z-index: -2; bottom: 0; left: 62%; height: 88%; width: auto; transform: translateX(-44%); }
 html[lang="en"] .about-photo { left: 65%; } /* "About me" abre o espaço mais à direita */
 .about::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, var(--bg) 92%); }
@@ -127,7 +128,7 @@ html[lang="en"] .about-photo { left: 65%; } /* "About me" abre o espaço mais à
 
 /* lista de trabalhos (estilo split) */
 .work-head { padding: 20px var(--pad) 0; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-end; }
-.work-head h1 { font-family: "League Gothic", Impact, sans-serif; font-size: min(16vw, 19rem); line-height: .8; letter-spacing: -.005em; text-transform: uppercase; padding-top: .06em; background: var(--red-fade); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.work-head h1 { font-family: var(--poster); font-size: min(16vw, 19rem); line-height: .8; letter-spacing: -.005em; text-transform: uppercase; padding-top: .06em; background: var(--red-fade); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #count { color: var(--muted); }
 #tabs { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-left: auto; }
 #tabs button { color: var(--muted); text-transform: uppercase; font-size: .8rem; letter-spacing: .08em; padding: 4px 0; border-bottom: 1px solid transparent; }
@@ -176,11 +177,12 @@ html[lang="en"] .about-photo { left: 65%; } /* "About me" abre o espaço mais à
 /* mobile */
 @media (max-width: 760px) {
   .menu-btn { display: block; }
-  .nav { display: none; position: fixed; inset: 0; background: linear-gradient(var(--red), #8f1a14); flex-direction: column; justify-content: center; align-items: center; gap: 28px; font: 400 5rem/.9 "League Gothic", Impact, sans-serif; letter-spacing: 0; z-index: -1; }
+  .nav { display: none; position: fixed; inset: 0; background: linear-gradient(var(--red), #8f1a14); flex-direction: column; justify-content: center; align-items: center; gap: 28px; font: 400 5rem/.9 var(--poster); letter-spacing: 0; z-index: -1; }
   .nav a:hover, .nav a[aria-current] { color: var(--bg); }
   body.nav-open .lang button { color: #ffd9d5; }
   body.nav-open .lang button.on { color: #fff; border-color: #fff; }
   body.nav-open .nav { display: flex; }
+  .menu-btn { white-space: nowrap; }
   body.nav-open .logo { color: #fff; } /* o menu aberto é vermelho */
   .pmeta { grid-template-columns: 1fr; gap: 24px; }
 
@@ -192,6 +194,7 @@ html[lang="en"] .about-photo { left: 65%; } /* "About me" abre o espaço mais à
   #preview { display: none; }
   #tabs { margin-left: 0; }
 }
+@media (max-width: 350px) { #site-header { gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
 .stage.ig { aspect-ratio: auto; background: none; }
