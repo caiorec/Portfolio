@@ -48,19 +48,23 @@ section { padding: 72px var(--pad); }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 32px; }
 .more { margin-top: 56px; text-align: center; }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 20px; }
-@media (min-width: 761px) {
+/* a grade fecha sem buraco com qualquer número de destaques */
+@media (min-width: 761px) and (max-width: 1099px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* com 7 destaques, o primeiro ocupa a linha toda e a grade fecha sem buraco */
-  .grid .card:first-child:nth-last-child(6n+1) { grid-column: 1 / -1; }
-  .grid .card:first-child:nth-last-child(6n+1) .thumb { aspect-ratio: 21/9; }
-  .grid .card:first-child:nth-last-child(6n+1) .card-meta span { font-size: 1.55rem; line-height: 1.15; }
+  /* número ímpar: o primeiro ocupa a linha toda */
+  .grid .card:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .grid .card:first-child:nth-last-child(odd) .card-meta span { font-size: 1.55rem; line-height: 1.15; }
 }
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .grid .card { grid-column: span 2; }
-  /* com 8 destaques, os dois primeiros dividem a primeira linha */
-  .grid .card:first-child:nth-last-child(6n+2), .grid .card:first-child:nth-last-child(6n+2) + .card { grid-column: span 3; }
-  .grid .card:first-child:nth-last-child(6n+2) .card-meta span, .grid .card:first-child:nth-last-child(6n+2) + .card .card-meta span { font-size: 1.3rem; line-height: 1.15; }
+  /* 8, 11, 14...: os dois primeiros dividem a primeira linha */
+  .grid .card:first-child:nth-last-child(3n+2), .grid .card:first-child:nth-last-child(3n+2) + .card { grid-column: span 3; }
+  .grid .card:first-child:nth-last-child(3n+2) .card-meta span, .grid .card:first-child:nth-last-child(3n+2) + .card .card-meta span { font-size: 1.3rem; line-height: 1.15; }
+  /* 7, 10, 13...: o primeiro ocupa a linha toda */
+  .grid .card:first-child:nth-last-child(3n+1) { grid-column: 1 / -1; }
+  .grid .card:first-child:nth-last-child(3n+1) .thumb { aspect-ratio: 21/9; }
+  .grid .card:first-child:nth-last-child(3n+1) .card-meta span { font-size: 1.55rem; line-height: 1.15; }
 }
 .card { display: block; }
 .thumb-wrap { overflow: hidden; position: relative; }
