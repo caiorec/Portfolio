@@ -32,8 +32,8 @@ window.SITE = {
   // vídeo de fundo do topo da home (sem som, em loop). "mobile" é a versão vertical para celular.
   // Para tirar o vídeo e voltar ao fundo preto: reel: null
   reel: {
-    desktop: { src: "assets/reel/reel-v2.mp4", poster: "assets/reel/reel-v2.jpg" },
-    mobile: { src: "assets/reel/reel-v2-m.mp4", poster: "assets/reel/reel-v2-m.jpg" }
+    desktop: { src: "assets/reel/reel-v3.mp4", poster: "assets/reel/reel-v3.jpg" },
+    mobile: { src: "assets/reel/reel-v3-m.mp4", poster: "assets/reel/reel-v3-m.jpg" }
   },
   // logos brancas com fundo transparente, que passam em carrossel nesta ordem. w e h: tamanho na tela, em pixels, ajustado para
   // todas terem o mesmo peso visual. Sem logo, o nome aparece escrito: { name: "Marca" }
