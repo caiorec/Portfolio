@@ -13,6 +13,7 @@ Os campos de cada trabalho estão explicados no topo desse arquivo.
 - Vídeo de fundo da home: `reel` em `js/data.js`, arquivos em `assets/reel/` (horizontal para computador, vertical para celular, ambos sem som).
 - Sobre mim: textos `about.*` em `js/i18n.js` e foto recortada (fundo transparente) em `assets/caio-recorte.webp`.
 - Vídeos: YouTube (id), Instagram (link) ou arquivo local (`assets/videos/`).
+- Vídeo local: MP4 H.264 + AAC de até 1080×1920, com `-crf 23 -maxrate 3000k -bufsize 6000k -movflags +faststart` no ffmpeg. Cada arquivo precisa ficar abaixo de 100 MB (o ideal é abaixo de 50 MB) e o site inteiro abaixo de 1 GB, que são os limites do GitHub. A capa fica em `assets/thumbs/`, com 720 px de largura.
 
 Ao mudar algo em `css/` ou `js/`, troque o número depois de `?v=` nos três arquivos `.html`: é o que faz o navegador de quem já visitou o site buscar a versão nova.
 

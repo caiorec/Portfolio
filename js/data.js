@@ -15,7 +15,9 @@
     video     type "youtube"   -> src = ID do vídeo
               type "instagram" -> src = link do reel; embed: false quando o Instagram
                                   não deixa tocar fora do app (restrição de idade)
-              type "file"      -> src = caminho do arquivo (ex.: "assets/videos/meu.mp4")
+              type "file"      -> src = caminho do arquivo (ex.: "assets/videos/meu.mp4");
+                                  tall: true quando o vídeo é vertical; post guarda o link
+                                  do Instagram só como referência, não aparece no site
     thumb     capa; vídeos do YouTube usam a capa do próprio YouTube se ficar sem
     focus     parte da capa vertical que aparece no recorte horizontal
     ratio     proporção da capa quando ela não é 9:16 nem 16:9 (ex.: "3/4" para cartaz)
@@ -103,7 +105,7 @@ window.SITE = {
     { id: "hitlab-malu", brand: "Hitlab", title: { pt: "Boas-vindas a Malu", en: "Welcoming Malu" },
       cat: "institucional", date: "2026-10-27", client: "", featured: 0,
       role: { pt: "Edição", en: "Editing" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DfAJ_edRq_n/" }, thumb: "assets/thumbs/hitlab-malu.jpg", focus: "50% 48%" },
+      video: { type: "file", src: "assets/videos/hitlab-malu.mp4", tall: true, post: "https://www.instagram.com/reel/DfAJ_edRq_n/" }, thumb: "assets/thumbs/hitlab-malu.jpg", focus: "50% 48%" },
     { id: "rb-cria-vuto-se-envolve", brand: "RB Cria & Vuto", title: { pt: "Se Envolve", en: "Se Envolve" },
       cat: "clipes", date: "2026-10-24", client: "Hitlab", featured: 0,
       role: { pt: "Montagem, edição, color grading e finalização", en: "Editing, color grading and finishing" },
@@ -139,7 +141,7 @@ window.SITE = {
     { id: "unifg-volta-as-aulas", brand: "UniFG", title: { pt: "Boas-vindas ao semestre 2026.2", en: "Welcome to the 2026.2 semester" },
       cat: "institucional", date: "2026-08-14", client: "", featured: 0,
       role: { pt: "Operação de câmera e edição", en: "Camera operator and editing" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DcCHLmFNk9h/" }, thumb: "assets/thumbs/unifg-volta-as-aulas.jpg", focus: "50% 42%" },
+      video: { type: "file", src: "assets/videos/unifg-volta-as-aulas.mp4", tall: true, post: "https://www.instagram.com/reel/DcCHLmFNk9h/" }, thumb: "assets/thumbs/unifg-volta-as-aulas.jpg", focus: "50% 42%" },
     { id: "nusom", brand: "NuSom", title: { pt: "Até logo, NuSom", en: "See you soon, NuSom" },
       cat: "eventos", date: "2026-08-02", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
@@ -185,7 +187,7 @@ window.SITE = {
     { id: "hitlab-rediscobrindo-thriller", brand: "Hitlab", title: { pt: "Rediscobrindo: Thriller", en: "Rediscobrindo: Thriller" },
       cat: "institucional", date: "2026-05-08", client: "California Creators", featured: 0,
       role: { pt: "Operação de câmera e edição", en: "Camera operator and editing" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DYF6VZYxdfK/" }, thumb: "assets/thumbs/hitlab-rediscobrindo-thriller.jpg", focus: "50% 38%" },
+      video: { type: "file", src: "assets/videos/hitlab-rediscobrindo-thriller.mp4", tall: true, post: "https://www.instagram.com/reel/DYF6VZYxdfK/" }, thumb: "assets/thumbs/hitlab-rediscobrindo-thriller.jpg", focus: "50% 38%" },
     { id: "ifood-move-salvador", brand: "iFood", title: { pt: "iFood Move+ Salvador", en: "iFood Move+ Salvador" },
       cat: "eventos", date: "2026-05-01", client: "", featured: 6,
       role: { pt: "Operação de câmera", en: "Camera operator" },
@@ -221,11 +223,11 @@ window.SITE = {
     { id: "beats-qg-anitta", brand: "Beats", title: { pt: "QG Beats e o trio de Anitta", en: "QG Beats and Anitta’s float" },
       cat: "eventos", date: "2026-02-15", client: "Agência California", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DUxqgO3jsg8/" }, thumb: "assets/thumbs/beats-qg-anitta.jpg", focus: "50% 72%" },
+      video: { type: "file", src: "assets/videos/beats-qg-anitta.mp4", tall: true, post: "https://www.instagram.com/reel/DUxqgO3jsg8/" }, thumb: "assets/thumbs/beats-qg-anitta.jpg", focus: "50% 72%" },
     { id: "brahma-ancelotti", brand: "Brahma", title: { pt: "Ancelotti no Camarote Brahma Salvador", en: "Ancelotti at Camarote Brahma Salvador" },
       cat: "eventos", date: "2026-02-14", client: "", featured: 3,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DUvycz5kdnS/" }, thumb: "assets/thumbs/brahma-ancelotti.jpg", focus: "50% 32%" },
+      video: { type: "file", src: "assets/videos/brahma-ancelotti.mp4", tall: true, post: "https://www.instagram.com/reel/DUvycz5kdnS/" }, thumb: "assets/thumbs/brahma-ancelotti.jpg", focus: "50% 32%" },
     { id: "brahma-trio-bell-marques", brand: "Brahma", title: { pt: "No trio de Bell Marques", en: "On Bell Marques’ float" },
       cat: "eventos", date: "2026-02-13", client: "Agência California", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
@@ -237,11 +239,11 @@ window.SITE = {
     { id: "brahma-leo-santana", brand: "Brahma", title: { pt: "Léo Santana anuncia Ancelotti no Carnaval", en: "Léo Santana announces Ancelotti at Carnival" },
       cat: "eventos", date: "2026-02-12", client: "Agência California", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DUo0vFyExM9/", embed: false }, thumb: "assets/thumbs/brahma-leo-santana.jpg", focus: "50% 22%" },
+      video: { type: "file", src: "assets/videos/brahma-leo-santana.mp4", tall: true, post: "https://www.instagram.com/reel/DUo0vFyExM9/" }, thumb: "assets/thumbs/brahma-leo-santana.jpg", focus: "50% 14%" },
     { id: "yacht-yemanja-2026", brand: "Yacht Clube da Bahia", title: { pt: "Festa de Yemanjá 2026", en: "Yemanjá Festival 2026" },
       cat: "eventos", date: "2026-02-07", client: "", featured: 0,
       role: { pt: "Operação de câmera e edição", en: "Camera operator and editing" },
-      video: { type: "instagram", src: "https://www.instagram.com/reel/DUeS8fPEbta/" }, thumb: "assets/thumbs/yacht-yemanja-2026.jpg", focus: "50% 43%" },
+      video: { type: "file", src: "assets/videos/yacht-yemanja-2026.mp4", tall: true, post: "https://www.instagram.com/reel/DUeS8fPEbta/" }, thumb: "assets/thumbs/yacht-yemanja-2026.jpg", focus: "50% 43%" },
     { id: "palco-arara", brand: "Palco Arara", title: { pt: "Pretinho da Serrinha e convidados", en: "Pretinho da Serrinha and guests" },
       cat: "eventos", date: "2026-02-03", client: "Agência California", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },

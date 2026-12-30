@@ -29,7 +29,7 @@
     return n;
   }
   function hue(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
-  function isReel(w) { return !!w.video && w.video.type === "instagram"; }
+  function isReel(w) { return !!w.video && (w.video.type === "instagram" || !!w.video.tall); }
   // capa: a do trabalho ou, no YouTube, a do próprio vídeo
   function cover(w, small) {
     if (w.thumb) return w.thumb;
@@ -190,6 +190,20 @@
     p.style.top = Math.max(80, Math.min(y - h / 2, window.innerHeight - h - 16)) + "px";
   }
 
+  // vídeo do próprio site: capa com botão de play; os controles do navegador só aparecem depois do primeiro toque
+  function filePlayer(stage, w) {
+    var video = el("video", { src: w.video.src, playsinline: "", preload: "metadata", poster: w.thumb || "", controlslist: "nodownload", "aria-label": w.brand + ", " + wTitle(w) });
+    var play = el("button", { type: "button", class: "play", "aria-label": t("project.play") + ": " + w.brand + ", " + wTitle(w), onclick: function () {
+      video.controls = true;
+      var p = video.play();
+      if (p) p.catch(function () {}); // se o navegador recusar, os controles já estão na tela
+      video.focus({ preventScroll: true });
+      play.remove();
+    } });
+    stage.appendChild(video);
+    stage.appendChild(play);
+  }
+
   // ---------- projeto ----------
   function renderProject() {
     var id = new URLSearchParams(location.search).get("id");
@@ -207,7 +221,8 @@
       stage.appendChild(el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.src), title: wTitle(w),
         allow: "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", loading: "lazy" }));
     } else if (v.type === "file" && v.src) {
-      stage.appendChild(el("video", { src: v.src, controls: "", playsinline: "", preload: "metadata", poster: w.thumb || "" }));
+      stage.className += " file" + (v.tall ? " tall" : "");
+      filePlayer(stage, w);
     } else if (v.type === "instagram" && v.src && v.embed === false) {
       stage.className += " poster tall"; setCover(stage, w, true);
       if (w.ratio) { stage.className += " sheet"; stage.style.aspectRatio = w.ratio; } // cartaz: botão embaixo, para não cobrir o texto
