@@ -95,21 +95,14 @@
   // ---------- vídeo de fundo da home ----------
   function renderReel() {
     var hero = document.getElementById("hero"), r = S.reel;
-    if (!r) return;
-    var btn = document.getElementById("reel-btn"), v = document.getElementById("reel");
-    function label() { btn.textContent = t(v.paused ? "hero.play" : "hero.pause"); }
-    if (v) { label(); return; } // troca de idioma: mantém o vídeo rodando
+    if (!r || document.getElementById("reel")) return; // troca de idioma: mantém o vídeo rodando
     var f = window.matchMedia("(max-width: 760px)").matches && r.mobile ? r.mobile : r.desktop;
-    v = el("video", { id: "reel", poster: f.poster, loop: "", playsinline: "", preload: "auto", tabindex: "-1", "aria-hidden": "true" });
+    var v = el("video", { id: "reel", poster: f.poster, loop: "", playsinline: "", preload: "auto", tabindex: "-1", "aria-hidden": "true" });
     v.muted = true; v.defaultMuted = true; // sem isto o navegador bloqueia o início automático
-    btn = el("button", { id: "reel-btn", type: "button", onclick: function () { if (v.paused) v.play().catch(function () {}); else v.pause(); } });
-    v.addEventListener("play", label); v.addEventListener("pause", label);
     v.src = f.src;
     hero.classList.add("has-reel");
     hero.insertBefore(v, hero.firstChild);
-    hero.appendChild(btn);
-    label();
-    // quem pede menos movimento no sistema vê a imagem parada e pode tocar pelo botão
+    // quem pede menos movimento no sistema vê a imagem parada
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(function () {});
   }
 

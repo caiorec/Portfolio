@@ -12,5 +12,7 @@ Os campos de cada trabalho estão explicados no topo desse arquivo.
 - Vídeo de fundo da home: `reel` em `js/data.js`, arquivos em `assets/reel/` (horizontal para computador, vertical para celular, ambos sem som).
 - Vídeos: YouTube (id), Instagram (link) ou arquivo local (`assets/videos/`).
 
+Ao mudar algo em `css/` ou `js/`, troque o número depois de `?v=` nos três arquivos `.html`: é o que faz o navegador de quem já visitou o site buscar a versão nova.
+
 ## Ver localmente
 `python3 -m http.server` na raiz e abrir http://localhost:8000
