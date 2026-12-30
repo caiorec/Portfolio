@@ -56,7 +56,7 @@
     h.innerHTML = "";
     var home = document.body.getAttribute("data-page") === "home" ? "" : "./"; // na home, as seções abrem sem recarregar a página
     var nav = el("nav", { class: "nav", id: "nav", "aria-label": "main" }, [
-      el("a", { href: "work.html", text: t("nav.work") }),
+      el("a", document.body.getAttribute("data-page") === "work" ? { href: "work.html", "aria-current": "page", text: t("nav.work") } : { href: "work.html", text: t("nav.work") }),
       el("a", { href: home + "#about", text: t("nav.about") }),
       el("a", { href: home + "#contact", text: t("nav.contact") })
     ]);
@@ -211,7 +211,7 @@
     } else if (v.type === "instagram" && v.src && v.embed === false) {
       stage.className += " poster tall"; setCover(stage, w, true);
       if (w.ratio) { stage.className += " sheet"; stage.style.aspectRatio = w.ratio; } // cartaz: botão embaixo, para não cobrir o texto
-      stage.appendChild(el("a", { class: "btn solid", href: v.src, target: "_blank", rel: "noopener", text: t("project.watch.instagram") + " ↗" }));
+      stage.appendChild(el("a", { class: "btn", href: v.src, target: "_blank", rel: "noopener", text: t("project.watch.instagram") + " ↗" }));
     } else if (v.type === "instagram" && v.src) {
       stage.className += " ig";
       stage.appendChild(el("iframe", { src: v.src.replace(/\/?$/, "/") + "embed", title: wTitle(w), loading: "lazy", allowfullscreen: "", scrolling: "no" }));
