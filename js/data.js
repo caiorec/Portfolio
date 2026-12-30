@@ -180,7 +180,7 @@ window.SITE = {
     { id: "qpc-xua", brand: "QPC Incorporadora", title: { pt: "Xuá Itacimirim, com GWM", en: "Xuá Itacimirim, with GWM" },
       cat: "publicidade", date: "2026-06-26", client: "", featured: 8,
       role: { pt: "Direção, operação de câmera e drone", en: "Directing, camera operation and drone" },
-      video: { type: "file", src: "assets/videos/qpc-xua.mp4", tall: true, post: "https://www.instagram.com/reel/DaEDX98xIi4/" }, thumb: "assets/thumbs/qpc-xua-2.jpg", focus: "50% 55%" },
+      video: { type: "file", src: "assets/videos/qpc-xua.mp4", tall: true, post: "https://www.instagram.com/reel/DaEDX98xIi4/" }, thumb: "assets/thumbs/qpc-xua-3.jpg", focus: "50% 61%" },
     { id: "brahma-arena-n1-2", brand: "Brahma", title: { pt: "Arena Nº1 Salvador: Brasil x Escócia", en: "Arena Nº1 Salvador: Brazil v Scotland" },
       cat: "eventos", date: "2026-06-25", client: "", featured: 0,
       role: { pt: "Operação de câmera", en: "Camera operator" },
