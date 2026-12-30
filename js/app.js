@@ -100,6 +100,7 @@
   function applyStatic() {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
     document.querySelectorAll("[data-i18n]").forEach(function (n) { setText(n, t(n.getAttribute("data-i18n"))); });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (n) { n.alt = t(n.getAttribute("data-i18n-alt")); });
   }
 
   // ---------- vídeo de fundo da home ----------

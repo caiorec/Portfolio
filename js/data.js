@@ -24,7 +24,7 @@
 window.SITE = {
   name: "Caio Soares",
   email: "", // ainda a criar; enquanto vazio, o contato mostra o Instagram
-  instagram: "https://www.instagram.com/kaioh.rec/",
+  instagram: "https://www.instagram.com/caiosoares.rec/",
   youtube: "", // vazio esconde o link do rodapé
   // vídeo de fundo do topo da home (sem som, em loop). "mobile" é a versão vertical para celular.
   // Para tirar o vídeo e voltar ao fundo preto: reel: null
