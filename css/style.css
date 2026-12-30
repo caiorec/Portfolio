@@ -7,7 +7,7 @@
   --fg: #f2f0ea;
   --muted: #8d8a83;
   --line: #2a2a2a;
-  --accent: #ff3b2f; /* vermelho de textos pequenos e linhas */
+  --accent: #ff3b2f; /* vermelho de textos, títulos da home e linhas */
   --red: #d3271d; /* vermelho de áreas cheias: botões, contato e menu do celular */
   --red-fade: linear-gradient(#d3271d, #8f1a14 45%, #2a0c0a); /* letras gigantes */
   --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -27,7 +27,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* header */
 #site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 18px var(--pad); background: linear-gradient(var(--bg) 60%, transparent); }
-.logo { font-family: var(--serif); font-size: 1.6rem; letter-spacing: -0.01em; margin-right: auto; white-space: nowrap; }
+.logo { color: var(--accent); font-family: var(--serif); font-size: 1.6rem; letter-spacing: -0.01em; margin-right: auto; white-space: nowrap; }
 .nome { font-family: var(--serif); font-size: 1.08em; } /* seu nome no meio de um texto */
 .nav { display: flex; gap: 28px; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
 .nav a:hover, .nav a[aria-current] { color: var(--accent); }
@@ -39,6 +39,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* tipografia */
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; }
 h2 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
+.sec-head h2 { color: var(--accent); }
 .btn { display: inline-block; background: var(--red); color: #fff; border: 1px solid var(--red); padding: 14px 26px; text-transform: uppercase; font-size: .8rem; font-weight: 800; letter-spacing: .08em; transition: .2s; }
 .btn:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 
@@ -180,6 +181,7 @@ html[lang="en"] .about-photo { left: 65%; } /* "About me" abre o espaço mais à
   body.nav-open .lang button { color: #ffd9d5; }
   body.nav-open .lang button.on { color: #fff; border-color: #fff; }
   body.nav-open .nav { display: flex; }
+  body.nav-open .logo { color: #fff; } /* o menu aberto é vermelho */
   .pmeta { grid-template-columns: 1fr; gap: 24px; }
 
   .work-head h1 { font-size: 28vw; }
