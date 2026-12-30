@@ -1,6 +1,7 @@
 /* Times New Roman do próprio aparelho; onde ela não existe (Android), entra a Tinos, que tem o mesmo desenho e as mesmas larguras */
 @font-face { font-family: "Times do site"; font-weight: 400; font-display: swap;
   src: local("Times New Roman"), local("TimesNewRomanPSMT"), url("../assets/fonts/tinos.woff2") format("woff2"); }
+@font-face { font-family: "League Gothic"; font-weight: 400; font-display: swap; src: url("../assets/fonts/league-gothic.woff2") format("woff2"); }
 :root {
   --bg: #0e0e0e;
   --fg: #f2f0ea;
@@ -40,7 +41,6 @@ h2 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
 
 /* home */
 .hero { min-height: calc(100vh - 76px - var(--peek)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px var(--pad); }
-.hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* só para o Google e leitores de tela */
 section { padding: 72px var(--pad); }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 32px; }
 .more { margin-top: 56px; text-align: center; }
@@ -86,10 +86,27 @@ section { padding: 72px var(--pad); }
   #brands li[aria-hidden] { display: none; }
 }
 
-.about { display: grid; grid-template: "titulo foto" auto "texto foto" 1fr / 1fr 1fr; gap: 28px 48px; }
-.about h2 { grid-area: titulo; }
-.about p { grid-area: texto; color: #cfccc4; font-size: 1.1rem; max-width: 52ch; }
-.about img { grid-area: foto; display: block; width: 100%; max-width: 460px; height: auto; }
+/* sobre mim: letras gigantes atrás, foto recortada no meio e nome com a descrição na frente */
+.about { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(640px, 47vw, 900px); padding-top: 0; padding-bottom: 56px; }
+.about-big { position: absolute; z-index: -3; top: 84px; left: var(--pad); width: calc(100% - 2 * var(--pad)); height: 66%; overflow: visible; }
+.about-big text { font-family: "League Gothic", Impact, sans-serif; font-size: 440px; word-spacing: .34em; text-transform: uppercase; }
+.about-photo { position: absolute; z-index: -2; bottom: 0; left: 62%; height: 88%; width: auto; transform: translateX(-44%); }
+html[lang="en"] .about-photo { left: 65%; } /* "About me" abre o espaço mais à direita */
+.about::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, var(--bg) 92%); }
+.about-info { width: min(100%, 380px); }
+.about-name { font-family: var(--serif); font-size: clamp(3.4rem, 6.2vw, 7rem); line-height: .88; letter-spacing: -0.02em; text-transform: uppercase; width: min-content; }
+.about-role { color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin: 18px 0 10px; }
+.about-info p:last-child { color: #cfccc4; }
+@media (max-width: 900px) {
+  .about { display: block; min-height: 0; padding-top: calc(76px + 118vw); padding-bottom: 24px; }
+  .about-big { top: 64px; height: 58vw; }
+  .about-photo, html[lang="en"] .about-photo { left: 62%; }
+  .about-photo { top: calc(64px + 16vw); bottom: auto; width: 88vw; height: auto; transform: translateX(-46%); }
+  .about::after { inset: auto; left: 0; right: 0; top: calc(64px + 90vw); height: calc(60vw + 20px); background: linear-gradient(transparent, var(--bg) 62%); }
+  .about-info { width: auto; max-width: 52ch; }
+  .about-name { font-size: clamp(3.2rem, 17vw, 7rem); }
+}
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* só para o Google e leitores de tela */
 .mail { font-family: var(--serif); font-size: clamp(1.4rem, 3.3vw, 2.5rem); border-bottom: 1px solid var(--accent); display: inline-block; margin-top: 16px; }
 
 /* lista de trabalhos (estilo split) */
@@ -145,7 +162,7 @@ section { padding: 72px var(--pad); }
   .nav { display: none; position: fixed; inset: 0; background: var(--bg); flex-direction: column; justify-content: center; align-items: center; gap: 32px; font-size: 1.4rem; z-index: -1; }
   body.nav-open .nav { display: flex; }
   .pmeta { grid-template-columns: 1fr; gap: 24px; }
-  .about { grid-template: "titulo" "foto" "texto" / 1fr; gap: 24px; }
+
   #worklist::before { display: none; }
   #worklist li, #worklist li.left, #worklist li.right { width: 100%; margin: 0; padding: 18px 0; text-align: left; }
   #worklist a { display: block; }
