@@ -109,13 +109,28 @@
     var hero = document.getElementById("hero"), r = S.reel;
     if (!r || document.getElementById("reel")) return; // troca de idioma: mantém o vídeo rodando
     var f = window.matchMedia("(max-width: 760px)").matches && r.mobile ? r.mobile : r.desktop;
-    var v = el("video", { id: "reel", poster: f.poster, loop: "", playsinline: "", preload: "auto", tabindex: "-1", "aria-hidden": "true" });
+    var v = el("video", { id: "reel", muted: "", autoplay: "", playsinline: "", loop: "", preload: "auto", poster: f.poster, tabindex: "-1", "aria-hidden": "true" });
     v.muted = true; v.defaultMuted = true; // sem isto o navegador bloqueia o início automático
     v.src = f.src;
     hero.classList.add("has-reel");
     hero.insertBefore(v, hero.firstChild);
-    // quem pede menos movimento no sistema vê a imagem parada
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(function () {});
+    keepPlaying(v);
+  }
+  // O vídeo roda para todo mundo, até com "Reduzir Movimento" ligado no iPhone (é o trabalho, não um efeito do site).
+  // O Safari pode pausar ao trocar de aba, voltar de outra página ou economizar bateria: aqui ele volta a rodar.
+  function keepPlaying(v) {
+    function go() {
+      if (!v.paused || document.hidden || v.getBoundingClientRect().bottom <= 0) return;
+      var p = v.play();
+      if (p) p.catch(function () {}); // bloqueado: tenta de novo no próximo toque
+    }
+    v.addEventListener("canplay", go);
+    window.addEventListener("pageshow", go);
+    document.addEventListener("visibilitychange", go);
+    document.addEventListener("touchend", go, { passive: true });
+    document.addEventListener("click", go);
+    if (window.IntersectionObserver) new IntersectionObserver(go).observe(v); // voltou para o topo da página
+    go();
   }
 
   // ---------- barra de cima escurece conforme a página desce ----------
